@@ -1,0 +1,36 @@
+public class Solution
+{
+    public static long countSimilarPairs(string[] words)
+    {
+        // Dictionary to count frequency of each normalized key
+        var freq = new Dictionary<string, long>();
+
+        foreach (var word in words)
+        {
+            // Create a sorted string of unique characters as the key
+            var key = new string(word.Distinct().OrderBy(c => c).ToArray());
+
+            if (freq.ContainsKey(key))
+                freq[key]++;
+            else
+                freq[key] = 1;
+        }
+
+        long pairs = 0;
+
+        // For each group of k similar strings, add k*(k-1)/2 pairs
+        foreach (var count in freq.Values)
+        {
+            pairs += count * (count - 1) / 2;
+        }
+
+        return pairs;
+    }
+
+    // Example test
+    public static void Main()
+    {
+        string[] words = { "xyz", "foo", "of" };
+        Console.WriteLine(countSimilarPairs(words)); // Output: 1
+    }
+}
